@@ -112,7 +112,8 @@ if __name__ == "__main__":
         for f in os.listdir("DATA/"):
             data = pd.read_excel(f"DATA/{f}")
             df = pd.concat([df, data])
-
+       
+        df = df.drop_duplicates()
         df.to_excel(f"ALL_DATA.xlsx", index=False)
     except:
         print("Помилка запису зведеного файлу!")
