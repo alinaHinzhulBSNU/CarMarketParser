@@ -114,6 +114,8 @@ if __name__ == "__main__":
             df = pd.concat([df, data])
        
         df = df.drop_duplicates()
+        df = df[df["Зображення"].notna()]
+        
         df.to_excel(f"ALL_DATA.xlsx", index=False)
     except:
         print("Помилка запису зведеного файлу!")
